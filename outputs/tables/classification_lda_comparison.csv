@@ -1,0 +1,4 @@
+representation,model,cv_time_s,accuracy_mean,precision_mean,recall_mean,f1_mean,roc_auc_mean,pr_auc_mean
+Original,Random Forest,5.09,0.7293,0.5327,0.8471,0.6541,0.8451,0.7
+PCA (95% variance),Random Forest,19.85,0.7523,0.5862,0.6125,0.5989,0.8202,0.6536
+LDA (1 component),Random Forest,7.76,0.6826,0.4821,0.6732,0.5617,0.7558,0.5541

@@ -66,16 +66,24 @@ def cmd_leakage(args):
 
 
 def cmd_train(args):
+    from src.classification.models import run_classification_full
+
     raw, df, log = load_clean()
     if args.task in ["regression", "all"]:
         results, coefs = run_regression_baseline(get_train_data(df, "regression"))
         print(results.to_string(index=False))
         print(coefs.to_string(index=False))
     if args.task in ["classification", "all"]:
-        results, coefs, cm = run_classification_baseline(get_train_data(df, "classification"))
-        print(results.to_string(index=False))
-        print(coefs.to_string(index=False))
-        print(cm)
+        train_df = get_train_data(df, "classification")
+        test_df = get_test_data(df, "classification")
+        results, coefs, cm = run_classification_baseline(train_df)
+        full_res, test_res, lda_res = run_classification_full(train_df, test_df)
+        print("\n=== Classification Baseline vs Tuned (CV) ===")
+        print(full_res.to_string(index=False))
+        print("\n=== Selected Model Test Results ===")
+        print(test_res)
+        print("\n=== Original vs PCA vs LDA (CV) ===")
+        print(lda_res.to_string(index=False))
 
 
 def cmd_cluster(args):
