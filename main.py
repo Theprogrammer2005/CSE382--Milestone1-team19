@@ -87,6 +87,57 @@ def cmd_cluster(args):
     print(profile.to_string(index=False))
 
 
+def cmd_predict(args):
+    from src.inference.artifacts import load_metadata
+    from src.inference.predict import format_result, predict, prompt_for_values, read_input
+
+    try:
+        if args.input:
+            values = read_input(args.input)
+        else:
+            meta = load_metadata(args.task, args.name)
+            if not meta.get("input_schema"):
+                raise FileNotFoundError(
+                    "No saved %s model called '%s'. Save one with save_artifact(), "
+                    "or run 'python main.py demo-models' and use --name demo." % (args.task, args.name))
+            values = prompt_for_values(meta["input_schema"])
+        result = predict(args.task, values, name=args.name)
+    except FileNotFoundError as error:
+        print(error)
+        return
+    print(format_result(result))
+
+
+def cmd_results(args):
+    from src.app.results import tables
+
+    found = tables(prefixes=None if args.task == "all" else (args.task,))
+    if not found:
+        print("No result tables in outputs/tables yet. Run 'python main.py all' first.")
+    for name, table in found:
+        print("\n=== %s ===" % name)
+        print(table.to_string(index=False))
+
+
+def cmd_status(args):
+    from src.inference.artifacts import list_artifacts, load_metadata
+
+    print("Saved models (artifacts/<task>/<name>.joblib):")
+    for task, names in list_artifacts().items():
+        print("  %-15s: %s" % (task, ", ".join(names) if names else "(none)"))
+        if "selected" in names:
+            meta = load_metadata(task, "selected")
+            print("  %-15s  selected -> %s %s" % ("", meta.get("model_name"), meta.get("metrics", {})))
+
+
+def cmd_demo_models(args):
+    from src.inference.demo import build_demo_models
+
+    raw, df, log = load_clean()
+    for target, key, score in build_demo_models(df):
+        print("saved %s  (%s=%.3f)" % (target, key, score))
+
+
 def cmd_all(args):
     cmd_analyze(args)
     cmd_split(args)
@@ -108,6 +159,17 @@ def build_parser():
     train.set_defaults(func=cmd_train)
     sub.add_parser("cluster").set_defaults(func=cmd_cluster)
     sub.add_parser("all").set_defaults(func=cmd_all)
+
+    predict = sub.add_parser("predict", help="predict ADR or IsCanceled for one booking")
+    predict.add_argument("--task", choices=["regression", "classification"], required=True)
+    predict.add_argument("--input", help="JSON file or JSON string with booking fields")
+    predict.add_argument("--name", default="selected", help="saved model name (default: selected)")
+    predict.set_defaults(func=cmd_predict)
+    results = sub.add_parser("results", help="show result tables from outputs/tables")
+    results.add_argument("--task", choices=["all", "regression", "classification", "clustering"], default="all")
+    results.set_defaults(func=cmd_results)
+    sub.add_parser("status", help="list saved models").set_defaults(func=cmd_status)
+    sub.add_parser("demo-models", help="save placeholder models for testing the app").set_defaults(func=cmd_demo_models)
     return parser
 
 

@@ -6,3 +6,5 @@ data/*.csv
 artifacts/*.joblib
 .ipynb_checkpoints/
 *.joblib
+.ipynb_checkpoints/artifacts/**/*.joblib
+artifacts/**/*.meta.json
