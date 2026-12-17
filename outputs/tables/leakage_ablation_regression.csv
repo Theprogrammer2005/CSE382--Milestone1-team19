@@ -1,0 +1,8 @@
+feature set,mae,r2
+clean feature set (used in the project),14.651,0.7235
+clean + IsCanceled,14.65,0.7235
+clean + ReservationStatus,14.646,0.7236
+clean + AssignedRoomType,14.617,0.7252
+clean + BookingChanges,14.634,0.7238
+clean + RequiredCarParkingSpaces,14.611,0.7243
+clean + TotalOfSpecialRequests,14.65,0.7235

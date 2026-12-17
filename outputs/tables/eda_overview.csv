@@ -1,0 +1,8 @@
+item,value
+rows in H2.csv,79330.0
+columns,31.0
+exact duplicate rows,25902.0
+duplicate share (%),32.65
+rows after cleaning,53042.0
+"canceled share, raw (%)",41.73
+"canceled share, cleaned (%)",30.2

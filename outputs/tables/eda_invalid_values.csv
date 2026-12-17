@@ -1,0 +1,11 @@
+issue,rows
+bookings with zero guests,167
+bookings with zero nights,331
+ADR equal to 0,1208
+ADR above 1000,1
+Children missing,4
+Country missing,24
+Agent NULL,8131
+Company NULL,75641
+DistributionChannel Undefined,4
+Babies greater than Adults,5

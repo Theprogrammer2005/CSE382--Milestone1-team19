@@ -1,0 +1,6 @@
+step,rows
+raw rows,79330
+after removing exact duplicate rows,53428
+after removing bookings with zero guests,53274
+after removing bookings with zero nights,53043
+after removing ADR above 1000,53042
