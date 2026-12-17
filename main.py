@@ -138,6 +138,59 @@ def cmd_demo_models(args):
         print("saved %s  (%s=%.3f)" % (target, key, score))
 
 
+# Scripts kept by their owners outside main.py, run in this order.
+REGRESSION_TUNE_SCRIPTS = ["run_cv.py", "run_tuning.py", "run_pca.py", "run_pca_compare.py"]
+REGRESSION_EVAL_SCRIPTS = ["run_final.py", "run_plots.py"]
+
+
+def run_scripts(scripts):
+    import os
+    import runpy
+
+    for script in scripts:
+        if not os.path.exists(path(script)):
+            print("%s not found (not merged yet)." % script)
+            return
+        print("\n>>> running %s" % script)
+        runpy.run_path(path(script), run_name="__main__")
+
+
+def cmd_tune(args):
+    if args.task == "regression":
+        run_scripts(REGRESSION_TUNE_SCRIPTS)
+    else:
+        print("Classification tuning runs inside: python main.py train --task classification")
+
+
+def cmd_evaluate(args):
+    if args.task == "regression":
+        run_scripts(REGRESSION_EVAL_SCRIPTS)
+    else:
+        print("Classification test evaluation runs inside: python main.py train --task classification")
+
+
+def cmd_compare(args):
+    try:
+        from src.evaluation.compare import compare_all
+    except ImportError:
+        print("Model comparison (src/evaluation/compare.py) is not merged yet.")
+        return
+    try:
+        compare_all()
+    except KeyError as error:
+        print("Comparison stopped: a *_results.csv file is not in the experiment-log format "
+              "(missing column %s). Results must be written with src/evaluation/experiment_log.log_result()." % error)
+
+
+def cmd_cluster_search(args):
+    try:
+        from src.clustering.optimize import run_clustering
+    except ImportError:
+        print("Clustering optimization (src/clustering/optimize.py) is not merged yet.")
+        return
+    run_clustering()
+
+
 def cmd_all(args):
     cmd_analyze(args)
     cmd_split(args)
@@ -170,6 +223,14 @@ def build_parser():
     results.set_defaults(func=cmd_results)
     sub.add_parser("status", help="list saved models").set_defaults(func=cmd_status)
     sub.add_parser("demo-models", help="save placeholder models for testing the app").set_defaults(func=cmd_demo_models)
+    tune = sub.add_parser("tune", help="hyperparameter tuning (regression: baseline CV, tuning, PCA)")
+    tune.add_argument("--task", choices=["regression", "classification"], required=True)
+    tune.set_defaults(func=cmd_tune)
+    evaluate = sub.add_parser("evaluate", help="final test evaluation and plots (run once)")
+    evaluate.add_argument("--task", choices=["regression", "classification"], required=True)
+    evaluate.set_defaults(func=cmd_evaluate)
+    sub.add_parser("compare", help="model comparison tables and figures").set_defaults(func=cmd_compare)
+    sub.add_parser("cluster-search", help="baseline vs optimized clustering (K-Means, agglomerative, GMM)").set_defaults(func=cmd_cluster_search)
     return parser
 
 
