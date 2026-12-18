@@ -1,19 +1,74 @@
+# Reproducibility (single shared seed imported across the project)
+random_state: 42
 seed: 42
+
+# Project paths
+paths:
+  dataset: data/H2.csv
+  splits: artifacts/splits.json
+  artifacts_dir: artifacts/
+  tables_dir: outputs/tables/
+  figures_dir: outputs/figures/
+  eda_figures_dir: outputs/figures/eda/
+
+# Train/Test split & Cross-Validation settings
 cv_folds: 5
+split:
+  test_size: 0.20
+  cv_folds: 5
+  stratify_classification: true
+
+# Dataset validation & cleaning defaults (preserved for existing modules)
 data:
   raw_path: data/H2.csv
   expected_rows: 79330
   expected_columns: 31
   drop_duplicates: true
   adr_max: 1000
-split:
-  test_size: 0.2
+
 regression:
   adr_min_exclusive: 0
+
 clustering:
   baseline_k: 8
   k_range: [2, 3, 4, 5, 6, 7, 8, 9, 10]
   silhouette_sample: 10000
   plot_sample: 8000
+
 leakage:
   ablation_folds: 3
+
+# Hyperparameter search spaces placeholder (to be populated in later tuning tasks)
+search_spaces:
+  regression: {}
+    # random_forest:
+    #   n_estimators: [100, 200, 300]
+    #   max_depth: [10, 20, null]
+    #   min_samples_leaf: [1, 2, 4]
+    # xgboost:
+    #   n_estimators: [100, 300, 500]
+    #   learning_rate: [0.01, 0.05, 0.1]
+    #   max_depth: [3, 6, 9]
+    #   subsample: [0.7, 0.85, 1.0]
+  classification: {}
+    # logistic_regression:
+    #   C: [0.01, 0.1, 1.0, 10.0]
+    #   penalty: ["l2"]
+    # random_forest:
+    #   n_estimators: [100, 200, 300]
+    #   max_depth: [10, 20, null]
+    #   class_weight: [null, "balanced"]
+    # xgboost:
+    #   n_estimators: [100, 300, 500]
+    #   learning_rate: [0.01, 0.05, 0.1]
+    #   max_depth: [3, 6, 9]
+    #   scale_pos_weight: [1.0, 1.4]
+  clustering: {}
+    # kmeans:
+    #   n_clusters: [2, 3, 4, 5, 6, 7, 8, 9, 10]
+    # agglomerative:
+    #   n_clusters: [2, 3, 4, 5, 6, 7, 8]
+    #   linkage: ["ward", "average", "complete"]
+    # dbscan:
+    #   eps: [0.5, 1.0, 1.5, 2.0]
+    #   min_samples: [5, 10, 20]
