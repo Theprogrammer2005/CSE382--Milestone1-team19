@@ -78,7 +78,7 @@ search_spaces:
   classification:
     logistic_regression:
       model__C: [0.01, 0.1, 1.0, 10.0]
-      model__penalty: ["l2"]
+      model__class_weight: [null, "balanced"]
     random_forest:
       model__n_estimators: [100, 200, 300]
       model__max_depth: [10, 20, null]

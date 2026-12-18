@@ -108,13 +108,19 @@ def test_build_preprocessor_fits_train_only_and_transforms_test() -> None:
         # Verify StandardScaler learned statistics strictly from train_df (not polluted by test_df Adults=9999)
         ct = pipe.named_steps["preprocessor"]
         reg_num_pipe = ct.named_transformers_["regular_num"]
-        reg_cols = list(ct.output_indices_["regular_num"])  # ensure regular_num ran
-        assert len(reg_cols) > 0
+        reg_slice = ct.output_indices_["regular_num"]
+        assert (reg_slice.stop - reg_slice.start) > 0
         scaler = reg_num_pipe.named_steps["scaler"]
         # Train mean of Adults is ~2.0, whereas full dataset mean would exceed 2000
         assert np.all(scaler.mean_ < 2020.0)
         adults_col_idx = list(reg_num_pipe[:-1].get_feature_names_out()).index("Adults")
         assert np.isclose(scaler.mean_[adults_col_idx], train_df["Adults"].mean())
+
+    # Tree-based option: scale=False skips StandardScaler cleanly
+    tree_pipe = build_preprocessor("regression", scale=False)
+    tree_out = tree_pipe.fit_transform(train_df)
+    assert tree_out.shape[0] == len(train_df)
+    assert "scaler" not in tree_pipe.named_steps["preprocessor"].named_transformers_["regular_num"].named_steps
 
 
 def test_pca_and_lda_fitted_strictly_on_training_folds_inside_pipeline() -> None:
@@ -230,3 +236,36 @@ def test_splits_json_zero_overlap_and_tuning_guardrails(tmp_path: Path, monkeypa
     assert set(res.keys()) == {"best_params", "best_estimator", "cv_mean", "cv_std", "search_time_sec"}
     assert "model__C" in res["best_params"]
     assert 0.0 <= res["cv_mean"] <= 1.0
+
+
+def test_eda_tables_and_figures_and_rare_category_grouper(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import src.data.eda as eda_mod
+    from src.preprocessing.clean import RareCategoryGrouper, engineer_features
+
+    df = _make_synthetic_h2(150)
+
+    # Verify T4 rare-category grouper (< 1% on train -> 'Other', unseen on test -> 'Other')
+    train_cat = pd.DataFrame({"Country": ["PRT"] * 99 + ["TINY"]})
+    test_cat = pd.DataFrame({"Country": ["PRT", "TINY", "BRAND_NEW"]})
+    grouper = RareCategoryGrouper(min_freq=0.02).fit(train_cat)
+    transformed = grouper.transform(test_cat)
+    assert list(transformed["Country"]) == ["PRT", "Other", "Other"]
+
+    # Verify T4 engineered features
+    eng = engineer_features(df.head(5))
+    for col in ("total_nights", "total_guests", "has_children", "arrival_month_num", "is_weekend_heavy"):
+        assert col in eng.columns
+
+    # Verify T3 EDA summary tables and figures in an isolated tmp directory
+    tables_dir = tmp_path / "tables"
+    figs_dir = tmp_path / "figures" / "eda"
+    tables_dir.mkdir(parents=True)
+    figs_dir.mkdir(parents=True)
+    monkeypatch.setattr(eda_mod, "_resolve_output_dirs", lambda: (tables_dir, figs_dir))
+
+    res = eda_mod.run_eda(raw=df)
+    assert res["summary_table"].exists()
+    assert res["invalid_values_table"].exists()
+    assert res["skewness_table"].exists()
+    assert len(res["figures"]) == 6
+    assert all(p.exists() for p in res["figures"])
