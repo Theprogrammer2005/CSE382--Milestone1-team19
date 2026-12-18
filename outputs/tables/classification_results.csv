@@ -1,0 +1,7 @@
+model,stage,train_time_s,accuracy_mean,accuracy_std,precision_mean,precision_std,recall_mean,recall_std,f1_mean,f1_std,roc_auc_mean,roc_auc_std,pr_auc_mean,pr_auc_std
+Logistic Regression,baseline,3.91,0.7327,0.0016,0.597,0.0038,0.3538,0.0081,0.4443,0.007,0.7836,0.0038,0.587,0.004
+Random Forest,baseline,4.77,0.7828,0.0023,0.6777,0.0063,0.5359,0.0095,0.5985,0.0058,0.8468,0.0032,0.704,0.0036
+HistGradientBoosting,baseline,5.46,0.7778,0.0014,0.6771,0.0068,0.5056,0.0094,0.5788,0.0046,0.8471,0.0033,0.705,0.0047
+Logistic Regression,tuned,15.17,0.7002,0.0051,0.5025,0.0058,0.7489,0.0112,0.6014,0.0056,0.7855,0.0038,0.5751,0.0036
+Random Forest,tuned,18.84,0.7293,0.0059,0.5327,0.0064,0.8471,0.0114,0.6541,0.0069,0.8451,0.0046,0.7,0.0076
+HistGradientBoosting,tuned,22.78,0.7783,0.0017,0.6774,0.0081,0.5087,0.0137,0.5809,0.0071,0.8477,0.0037,0.7059,0.0066

@@ -1,0 +1,2 @@
+algorithm,k,fit_time_s,silhouette,davies_bouldin,calinski_harabasz
+K-Means (baseline),8,0.448,0.224,1.2401,11004.0

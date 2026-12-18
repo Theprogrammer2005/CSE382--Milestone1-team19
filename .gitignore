@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .venv/
 data/*.csv
-artifacts/*.joblib
-.ipynb_checkpoints/artifacts/**/*.joblib
+*.joblib
+.ipynb_checkpoints/
 artifacts/**/*.meta.json
+.vscode/

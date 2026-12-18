@@ -1,0 +1,5 @@
+task,set,rows,canceled_share_pct
+classification,train,42433,30.21
+classification,test,10609,not inspected
+regression,train,41861,30.47
+regression,test,10459,not inspected

@@ -1,0 +1,14 @@
+column,n_unique,top_value,top_share_pct
+ArrivalDateMonth,12,August,12.4
+Meal,4,BB,77.3
+Country,166,PRT,24.4
+MarketSegment,8,Online TA,65.7
+DistributionChannel,5,TA/TO,83.5
+ReservedRoomType,7,A,71.0
+AssignedRoomType,8,A,62.7
+DepositType,3,No Deposit,98.4
+Agent,223,9,54.0
+Company,203,40,1.6
+CustomerType,4,Transient,83.6
+ReservationStatus,3,Check-Out,69.8
+ReservationStatusDate,864,2015-10-21,0.3

@@ -1,0 +1,8 @@
+feature set,accuracy,roc_auc
+clean feature set (used in the project),0.7317,0.7825
+clean + ReservationStatus,1.0,1.0
+clean + StatusDateOffset,0.9782,0.9988
+clean + AssignedRoomType,0.7361,0.7897
+clean + BookingChanges,0.7366,0.7869
+clean + RequiredCarParkingSpaces,0.7362,0.7954
+clean + TotalOfSpecialRequests,0.7708,0.8179

@@ -1,0 +1,16 @@
+feature,coefficient
+DepositType_No Deposit,-2.052
+DepositType_Non Refund,1.751
+Agent_152,-1.556
+Agent_9,1.471
+Agent_17,1.348
+Country_AGO,1.346
+Country_PRT,1.335
+Agent_168,-1.215
+Agent_134,1.201
+Agent_118,1.092
+Country_CHN,1.079
+Agent_28,-1.047
+Country_BGR,-1.04
+Agent_16,-0.992
+Agent_159,-0.946

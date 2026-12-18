@@ -1,0 +1,16 @@
+feature,coefficient
+ArrivalDateMonth_January,-71.087
+ReservedRoomType_G,68.538
+Meal_infrequent_sklearn,62.31
+ArrivalDateMonth_February,-60.578
+ArrivalDateMonth_March,-45.655
+ArrivalDateMonth_September,44.464
+MarketSegment_infrequent_sklearn,-41.208
+ArrivalDateMonth_October,39.977
+Meal_SC,-39.563
+ReservedRoomType_B,-39.298
+ArrivalDateMonth_December,35.838
+Agent_191,34.209
+ReservedRoomType_A,-31.815
+ArrivalDateMonth_November,31.338
+DistributionChannel_infrequent_sklearn,-29.601

@@ -1,0 +1,7 @@
+check,expected,found,passed
+number of rows,79330,79330,True
+number of columns,31,31,True
+column names match Section 4 labels,True,True,True
+earliest arrival date,2015-07-01,2015-07-01,True
+latest arrival date,2017-08-31,2017-08-31,True
+IsCanceled only 0/1,True,True,True
