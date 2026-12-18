@@ -1,0 +1,4 @@
+model,MAE,RMSE,R2,best_params,fit_time_s
+linear,14.602764046121987,20.816685609773828,0.7247008416310361,{'model__alpha': 0.1},0.7552769184112549
+random_forest,8.580073487260801,15.403955169426894,0.8490791645678313,"{'model__n_estimators': 200, 'model__min_samples_leaf': 2, 'model__max_depth': None}",81.06803126335144
+xgboost,8.008759880065918,14.170500183105469,0.8722714185714722,"{'model__subsample': 0.7, 'model__n_estimators': 600, 'model__max_depth': 10, 'model__learning_rate': 0.05}",12.572182035446167
