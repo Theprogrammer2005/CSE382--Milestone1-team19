@@ -1,0 +1,8 @@
+feature,measure,not_canceled,canceled
+ReservationStatus,share labelled Canceled or No-Show (%),0.0,100.0
+ReservationStatusDate,mean days from arrival to status date,3.01,-60.46
+AssignedRoomType,share where assigned room differs from reserved (%),15.0,1.92
+BookingChanges,share with at least one change (%),19.57,9.04
+RequiredCarParkingSpaces,share with a parking space (%),5.04,0.0
+TotalOfSpecialRequests,share with at least one request (%),56.56,37.11
+DepositType,share of Non Refund bookings (%),0.07,4.97

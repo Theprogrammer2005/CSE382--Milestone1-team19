@@ -1,0 +1,2 @@
+selected_model,accuracy,precision,recall,f1,roc_auc,pr_auc
+Random Forest,0.7302,0.5334,0.8514,0.6559,0.8464,0.6989
