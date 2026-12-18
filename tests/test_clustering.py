@@ -3,7 +3,7 @@ import pandas as pd
 import pytest
 
 from src.clustering.selection_rules import passes_size_guard, pick_best
-from src.evaluation.compare import CLUSTERING_SCORES, compare_task
+from src.evaluation.compare import CLUSTERING_SCORES, compare_all, compare_task
 from src.evaluation.experiment_log import log_result
 
 
@@ -79,3 +79,44 @@ def test_log_refuses_file_with_other_columns(tmp_path):
 def test_comparison_skips_task_without_cross_validation(tmp_path):
     log_result("regression", {"model": "ridge", "config": "tuned", "test_score": 12.5}, folder=tmp_path)
     assert compare_task("regression", tmp_path, tmp_path) is None
+
+
+def write_classification_files(folder):
+    pd.DataFrame([
+        {"model": "Random Forest", "stage": "baseline", "f1_mean": 0.5985, "f1_std": 0.0058, "roc_auc_mean": 0.8468},
+        {"model": "Random Forest", "stage": "tuned", "f1_mean": 0.6541, "f1_std": 0.0069, "roc_auc_mean": 0.8451},
+    ]).to_csv(folder / "classification_results.csv", index=False)
+    pd.DataFrame([{"selected_model": "Random Forest", "f1": 0.6559, "roc_auc": 0.8464}]).to_csv(
+        folder / "classification_test_selected.csv", index=False)
+
+
+def test_classification_files_without_logger(tmp_path):
+    write_classification_files(tmp_path)
+    table = compare_task("classification", tmp_path, tmp_path)
+    assert list(table["config"]) == ["baseline", "tuned"]
+    assert list(table["cv_mean"]) == [0.5985, 0.6541]
+    assert table["cv_metric"].iloc[0] == "f1"
+    assert table.loc[table["config"] == "tuned", "test_score"].iloc[0] == 0.6559
+    assert (tmp_path / "comparison_classification.png").exists()
+
+
+def test_regression_files_without_logger(tmp_path):
+    pd.DataFrame([{"model": "xgboost", "MAE": 9.57, "RMSE": 15.31, "R2": 0.85}]).to_csv(
+        tmp_path / "regression_baseline_cv.csv", index=False)
+    pd.DataFrame([{"model": "xgboost", "MAE": 8.01, "RMSE": 14.17, "R2": 0.87}]).to_csv(
+        tmp_path / "regression_tuned_cv.csv", index=False)
+    pd.DataFrame([{"MAE": 7.73, "RMSE": 13.24, "R2": 0.88, "model": "xgboost"}]).to_csv(
+        tmp_path / "regression_test_results.csv", index=False)
+    table = compare_task("regression", tmp_path, tmp_path)
+    assert list(table["cv_mean"]) == [15.31, 14.17]
+    assert table["cv_metric"].iloc[0] == "RMSE"
+    assert table.loc[table["config"] == "tuned", "test_score"].iloc[0] == 13.24
+
+
+def test_unreadable_task_does_not_stop_the_others(tmp_path, capsys):
+    (tmp_path / "classification_results.csv").write_text("model,accuracy\nRandom Forest,0.7\n")
+    test_clustering_comparison(tmp_path)
+    (tmp_path / "comparison_clustering.png").unlink()
+    compare_all(tmp_path, tmp_path)
+    assert "classification: results could not be read" in capsys.readouterr().out
+    assert (tmp_path / "comparison_clustering.png").exists()
