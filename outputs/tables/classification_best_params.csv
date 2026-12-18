@@ -1,0 +1,4 @@
+model,best_params
+Logistic Regression,"{'model__class_weight': 'balanced', 'model__C': 1.0}"
+Random Forest,"{'model__n_estimators': 150, 'model__max_depth': 20, 'model__class_weight': 'balanced'}"
+HistGradientBoosting,"{'model__max_iter': 200, 'model__max_depth': 10, 'model__learning_rate': 0.1}"

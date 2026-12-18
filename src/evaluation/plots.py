@@ -82,3 +82,15 @@ def plot_clusters(coords, labels, name, title, explained):
     ax.set_title(title)
     ax.legend(markerscale=3, fontsize=8)
     return save_fig(fig, name)
+
+from sklearn.metrics import precision_recall_curve
+
+
+def plot_pr(y, proba, name, title):
+    precision, recall, _ = precision_recall_curve(y, proba)
+    fig, ax = plt.subplots(figsize=(5, 4.5))
+    ax.plot(recall, precision, color=COLORS[1])
+    ax.set_xlabel("Recall")
+    ax.set_ylabel("Precision")
+    ax.set_title(title)
+    return save_fig(fig, name)
